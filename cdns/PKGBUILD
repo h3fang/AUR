@@ -2,7 +2,7 @@
 
 pkgname=cdns
 pkgver=0.10.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Local DNS server to relay queries to public DNS-over-Https servers"
 url="https://github.com/h3fang/cdns"
 license=('MIT')
@@ -10,6 +10,9 @@ groups=(modified)
 depends=(openssl)
 makedepends=(cargo)
 arch=('x86_64')
+# makepkg's global LTO flags produce GCC LTO objects for aws-lc-sys that
+# rustc's lld link step cannot resolve.
+options=(!lto)
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
 b2sums=('bb2e84ad664a30655dfe27c4fdde28c57e139b33983db20e20ec072cd235941b1c22ebc3496f9a1b897c43807be393f754af604df2f406a4565e208402d6d10c')
 
