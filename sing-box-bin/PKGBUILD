@@ -1,7 +1,7 @@
 # Maintainer: h3fang <hf.enigma@gmail.com>
 
 pkgname="sing-box-bin"
-pkgver="1.14.11"
+pkgver="1.14.12"
 pkgrel="1"
 pkgdesc="The universal proxy platform (binary version)."
 groups=("modified")
@@ -12,7 +12,7 @@ license=("GPL3")
 source=(
     "${url}/releases/download/v${pkgver}/sing-box_${pkgver}_linux_x86_64.pkg.tar.zst"
 )
-b2sums=('8ca7eafcd8e71483031b083bb648b1cc1e614e728a164a3551c47e3f62959a4e06840562ba1703c0b527ae8c86bdf2c06967c43d5d0d9d9a84b43a18e5516f18')
+b2sums=('82e43a77a53c4bf491523b8937cd56e1a030c3cc6c02880a918657957e08dee02c4862b1d67cf06c823839f8279693dac951ae38f47aef210063e4fd916b345f')
 
 package() {
     install -Dm755 "$srcdir/usr/bin/sing-box" -t "$pkgdir/usr/bin"
